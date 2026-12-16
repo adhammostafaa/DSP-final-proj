@@ -1,5 +1,6 @@
 % spectral validation
 clear; clc; close all;
+addpath('..'); % allow MATLAB to see shared files in parent 'part 1' folder
 
 load('ecg_dataset.mat');
 load('ecg_fir_result.mat');

@@ -1,5 +1,6 @@
 % apply the 3 FIR filters to the noisy ECG
 clear; clc; close all;
+addpath('..'); % allow MATLAB to see shared files in parent 'part 1' folder
 
 load('ecg_dataset.mat'); % load Fs, t, ecg_clean, ecg_noisy
 load('fir_filters.mat'); % load b_lp, b_notch, b_hp
@@ -14,7 +15,7 @@ delay = (length(b_hp)-1)/2 + (length(b_notch)-1)/2 + (length(b_lp)-1)/2;
 ecg_fir_aligned = [ecg_fir(delay+1 : end); zeros(delay, 1)];
 
 % save filtered ecg for spectral validation and for SNR comparison
-save('ecg_fir_result.mat', 'ecg_fir', 'ecg_fir_aligned', 'delay');
+save('../ecg_fir_result.mat', 'ecg_fir', 'ecg_fir_aligned', 'delay');
 
 % plot before vs after
 figure('Name', 'ECG Before vs After FIR Filtering');

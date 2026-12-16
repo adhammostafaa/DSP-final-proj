@@ -1,4 +1,5 @@
 clear; clc; close all;
+addpath('..'); % allow MATLAB to see shared files in parent 'part 1' folder
 load ('ecg_dataset.mat');
 
 fc_lp = 100; % cutoff freq
