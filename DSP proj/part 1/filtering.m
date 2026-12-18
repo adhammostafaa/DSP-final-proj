@@ -25,7 +25,8 @@ y_tmp = flipud(filter(b_ch1_bs, a_ch1_bs, flipud(y_tmp)));
 y_tmp = filter(b_ch1_lp, a_ch1_lp, y_tmp);
 y_ch1_zp = flipud(filter(b_ch1_lp, a_ch1_lp, flipud(y_tmp)));
 
-idx = (2*Fs + 1) : (N_sig - 2*Fs);
+margin = max(2*Fs, fir_delay + 50);
+idx = (margin + 1) : (N_sig - margin);
 ref = x_clean(idx);
 
 snr_in         = 10 * log10(sum(ref.^2) / sum((x_noisy(idx) - ref).^2));

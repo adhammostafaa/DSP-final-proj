@@ -5,7 +5,7 @@ Fs = 360;
 Fn = Fs / 2;
 
 N_fir_hp = 1000;
-N_fir_bs = 200;
+N_fir_bs = 400;
 N_fir_lp = 60;
 
 b_fir_hp = fir1(N_fir_hp, 0.6/Fn, 'high', hamming(N_fir_hp + 1));
@@ -158,6 +158,29 @@ subplot(1,3,1); zplane(b_ch1_hp, a_ch1_hp); title('Chebyshev-I HPF Pole-Zero');
 subplot(1,3,2); zplane(b_ch1_bs, a_ch1_bs); title('Chebyshev-I Notch Pole-Zero');
 subplot(1,3,3); zplane(b_ch1_lp, a_ch1_lp); title('Chebyshev-I LPF Pole-Zero');
 
+
+disp('=== Filter Coefficients ===');
+disp('FIR Hamming Orders (HPF, Notch, LPF):'); disp([N_fir_hp, N_fir_bs, N_fir_lp]);
+disp('FIR LPF first 10 taps:'); disp(b_fir_lp(1:10));
+disp('Butterworth HPF b, a:'); disp(b_but_hp); disp(a_but_hp);
+disp('Butterworth Notch b, a:'); disp(b_but_bs); disp(a_but_bs);
+disp('Butterworth LPF b, a:'); disp(b_but_lp); disp(a_but_lp);
+disp('Chebyshev-I HPF b, a:'); disp(b_ch1_hp); disp(a_ch1_hp);
+disp('Chebyshev-I Notch b, a:'); disp(b_ch1_bs); disp(a_ch1_bs);
+disp('Chebyshev-I LPF b, a:'); disp(b_ch1_lp); disp(a_ch1_lp);
+
+[~, i_bw] = min(abs(f - 0.20));
+[~, i_50] = min(abs(f - 50));
+[~, i_lp] = min(abs(f - 120));
+pb_idx = (f >= 2 & f <= 45) | (f >= 55 & f <= 90);
+
+disp('=== Specification Compliance Check (dB) ===');
+fprintf('FIR Hamming  | PB Ripple: %.2f dB | @0.2Hz: %.2f dB | @50Hz: %.2f dB | @120Hz: %.2f dB\n', ...
+        max(mag_fir(pb_idx)) - min(mag_fir(pb_idx)), mag_fir(i_bw), mag_fir(i_50), mag_fir(i_lp));
+fprintf('Butterworth  | PB Ripple: %.2f dB | @0.2Hz: %.2f dB | @50Hz: %.2f dB | @120Hz: %.2f dB\n', ...
+        max(mag_but(pb_idx)) - min(mag_but(pb_idx)), mag_but(i_bw), mag_but(i_50), mag_but(i_lp));
+fprintf('Chebyshev-I  | PB Ripple: %.2f dB | @0.2Hz: %.2f dB | @50Hz: %.2f dB | @120Hz: %.2f dB\n', ...
+        max(mag_ch1(pb_idx)) - min(mag_ch1(pb_idx)), mag_ch1(i_bw), mag_ch1(i_50), mag_ch1(i_lp));
 
 save('ecg_filters.mat', 'Fs', 'Fn', 'fir_delay', ...
      'b_fir_hp', 'a_fir_hp', 'b_fir_bs', 'a_fir_bs', 'b_fir_lp', 'a_fir_lp', ...
